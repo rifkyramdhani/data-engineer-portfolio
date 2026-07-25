@@ -18,7 +18,7 @@ services:
   # 2. DATABASE TARGET (UNTUK PORTOFOLIO)
   mysql:
     image: mysql:8.0
-    platform: linux/amd64  # Penting untuk kompatibilitas chip arsitektur ARM (seperti Apple Silicon)
+    platform: linux/amd64
     command: ["--default-authentication-plugin=mysql_native_password"]
     environment:
       MYSQL_ROOT_PASSWORD: root
@@ -34,20 +34,18 @@ services:
 
   # 3. PROSES INISIALISASI AIRFLOW
   airflow-init:
-    image: apache/airflow:2.9.2
+    image: apache/airflow:2.10.4
     depends_on:
       postgres:
         condition: service_healthy
-    entrypoint: /bin/bash
-    command:
-      - -c
-      - >
-        pip install --no-cache-dir pandas sqlalchemy pymysql &&
-        airflow db init &&
-        airflow users create --username admin --password admin123 --firstname Admin --lastname User --role Admin --email admin@example.com
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
       _PIP_ADDITIONAL_REQUIREMENTS: "pandas sqlalchemy pymysql"
+      _AIRFLOW_DB_UPGRADE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: admin
+      _AIRFLOW_WWW_USER_PASSWORD: admin123
+    command: version
     user: "${AIRFLOW_UID:-50000}:0"
     volumes:
       - ./dags:/opt/airflow/dags
@@ -56,7 +54,7 @@ services:
 
   # 4. TAMPILAN UI AIRFLOW
   webserver:
-    image: apache/airflow:2.9.2
+    image: apache/airflow:2.10.4
     depends_on:
       airflow-init:
         condition: service_completed_successfully
@@ -77,7 +75,7 @@ services:
 
   # 5. MESIN PENJADWALAN AIRFLOW
   scheduler:
-    image: apache/airflow:2.9.2
+    image: apache/airflow:2.10.4
     depends_on:
       webserver:
         condition: service_started

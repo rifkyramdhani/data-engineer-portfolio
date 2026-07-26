@@ -2,7 +2,7 @@ from airflow import DAG
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.operators.python import PythonOperator
 from airflow.hooks.base import BaseHook
-from datetime import datetime, timedelta
+from datetime import datetime
 import pandas as pd
 import mysql.connector
 
@@ -32,11 +32,13 @@ create_table = SQLExecuteQueryOperator(
 )
 
 # extract & transform
+file_path = "/usr/local/airflow/dags/data/etl_stock_to_mysql/source/BTC-USD.csv"
+transformed_directory = "/usr/local/airflow/dags/data/etl_stock_to_mysql/transformed/btc_transformed_data.csv"
+
 def extract_transform():
-    file_path = "/usr/local/airflow/dags/data/BTC-USD.csv"
     df = pd.read_csv(file_path)
     df['Date'] = pd.to_datetime(df['Date']).dt.tz_localize(None)
-    df.to_csv("/usr/local/airflow/dags/data/btc_transformed_data.csv", index=False)
+    df.to_csv(transformed_directory, index=False)
 
 df_task = PythonOperator(
     task_id='extract_transform',
@@ -55,7 +57,7 @@ def load_to_mysql():
         port=connection.port
     )
     cursor = db_conn.cursor()
-    df = pd.read_csv("/usr/local/airflow/dags/data/btc_transformed_data.csv")
+    df = pd.read_csv(transformed_directory)
     insert_query = """
     INSERT INTO stock_data (date, open_price, high_price, low_price, close_price, volume)
     VALUES (%s, %s, %s, %s, %s, %s);

@@ -14,7 +14,7 @@ dag = DAG(
     catchup=False
 )
 
-# 1. CREATE TABLE: Menyiapkan struktur tabel 'people'
+# 1. CREATE TABLE: 
 create_table = SQLExecuteQueryOperator(
     task_id='create_table_mysql',
     conn_id='mysql-local',
@@ -29,15 +29,16 @@ create_table = SQLExecuteQueryOperator(
     dag=dag,
 )
 
-# 2. EXTRACT & TRANSFORM: Membaca people.csv dan melakukan pembersihan sederhana
+# 2. EXTRACT & TRANSFORM: Read and Clean
+input_path = "/usr/local/airflow/dags/data/etl_people_to_mysql/source/people.csv"
+output_path = "/usr/local/airflow/dags/data/etl_people_to_mysql/transformed/people_transformed.csv"
+
 def extract_transform():
-    input_path = "/usr/local/airflow/dags/data/people.csv"
-    output_path = "/usr/local/airflow/dags/data/people_transformed.csv"
+    
     
     df = pd.read_csv(input_path)
     
-    # Contoh pembersihan/transformasi data (opsional):
-    # - Memastikan format string rapih
+    # Cleaning and transform
     if 'name' in df.columns:
         df['name'] = df['name'].str.strip()
         
@@ -49,9 +50,9 @@ df_task = PythonOperator(
     dag=dag,
 )
 
-# 3. LOAD: Mengambil data transformed_csv dan insert ke MySQL lokal
+# 3. LOAD:
 def load_to_mysql():
-    # Ambil koneksi dari Airflow Admin UI ('mysql-local')
+    # Get Airflow Admin UI Connection ('mysql-local')
     connection = BaseHook.get_connection('mysql-local')
     
     db_conn = mysql.connector.connect(
@@ -63,7 +64,7 @@ def load_to_mysql():
     )
     cursor = db_conn.cursor()
     
-    df = pd.read_csv("/usr/local/airflow/dags/data/people_transformed.csv")
+    df = pd.read_csv(output_path)
     
     insert_query = """
     INSERT INTO people (first_name, last_name, age)
@@ -87,5 +88,5 @@ load_task = PythonOperator(
     dag=dag,
 )
 
-# Urutan Alur ETL
+# ETL Flow
 create_table >> df_task >> load_task

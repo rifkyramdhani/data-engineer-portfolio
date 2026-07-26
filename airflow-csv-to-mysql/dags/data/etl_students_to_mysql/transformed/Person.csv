@@ -1,0 +1,11 @@
+BinusianID,Name,OfficialName,Address,CityAddress,PostalCode,Gender,Phone,MaritalStatus,BirthDate,BirthPlace,BirthCountry,Religion,Email,ComputerFlag,Citizenship
+111111,Rina Wijaya,Rina Wijaya,Jl. Melati No. 45,Bandung,11460,F,8111111111,M,2000-03-31,Bandung,IDN,BUDH,rina.wijaya@mail.ac.id,0,IDN
+222222,Dian Permata,Dian Permata,Jl. Anggrek Raya No. 12,Surabaya,20116,F,8222222222,S,2001-10-16,Surabaya,IDN,CATH,dian.permata@mail.ac.id,0,IDN
+333333,Fajar Nugraha,Fajar Nugraha,Jl. Mawar Indah No. 8,Medan,17610,M,8333333333,M,2000-11-26,Medan,IDN,HIND,fajar.nugraha@mail.ac.id,0,IDN
+444444,Lina Kusuma,Lina Kusuma,Jl. Kamboja No. 9,Yogyakarta,36632,F,8444444444,S,1999-06-21,Yogyakarta,IDN,ISLM,lina.kusuma@mail.ac.id,0,IDN
+555555,Adi Santoso,Adi Santoso,Jl. Kenanga Blok B7,Semarang,11560,M,8555555555,M,2000-09-10,Semarang,IDN,KOHC,adi.santoso@mail.ac.id,0,IDN
+666666,Sari Dewanti,Sari Dewanti,Jl. Flamboyan No. 23,Makassar,11123,F,8666666666,S,2001-02-13,Makassar,IDN,HIND,sari.dewanti@mail.ac.id,0,IDN
+777777,Rizki Ananda,Rizki Ananda,Jl. Dahlia No. 56,Palembang,32423,M,8777777777,M,2001-01-02,Palembang,IDN,PROT,rizki.ananda@mail.ac.id,0,IDN
+888888,Yoga Pratama,Yoga Pratama,Jl. Teratai No. 34,Malang,43243,M,8888888888,S,2000-06-08,Malang,IDN,ISLM,yoga.pratama@mail.ac.id,0,IDN
+999999,Nia Purnama,Nia Purnama,Jl. Bougenville No. 78,Denpasar,12321,F,8999999999,M,1999-08-26,Denpasar,IDN,ISLM,nia.purnama@mail.ac.id,0,IDN
+101010,Sumanto,Sumanto,Jl. Yang Lurus,Pamekasan,13123,M,8989898989,M,2002-02-02,Pamekasan,IDN,ISLM,sumanto@mail.ac.id,0,IDN

@@ -1,0 +1,13 @@
+﻿MaritalStatus,EffectiveStatus,DescriptionLong,DescriptionShort,QueryDateTime
+C,A,Common-Law,Common-Law,02:56.0
+D,A,Divorced,Divorced,02:56.0
+E,A,Separated,Separated,02:56.0
+H,A,Head of Household,Hd Hsehld,02:56.0
+M,A,Married,Married,02:56.0
+P,A,Civil Partnership,Civil P.,02:56.0
+S,A,Single,Single,02:56.0
+T,A,Surviving Civil Partner,Surviving,02:56.0
+U,A,Unknown,Unknown,02:56.0
+V,A,Dissolved Civil Partnership,Dissolved,02:56.0
+W,A,Widowed,Widowed,02:56.0
+L,A,DissDeclLost Civil Partner,DsDcLst,02:56.0

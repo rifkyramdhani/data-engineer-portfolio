@@ -14,10 +14,10 @@ dag = DAG(
     catchup=False
 )
 
-# create table for database
-create_table = SQLExecuteQueryOperator(
-    task_id='create_table_mysql',
-    conn_id='mysql-local',
+# create table for truncate
+prepare_table = SQLExecuteQueryOperator(
+    task_id="prepare_mysql_table",
+    conn_id="mysql-local",
     sql="""
     CREATE TABLE IF NOT EXISTS students (
         BinusianID INT PRIMARY KEY,
@@ -35,8 +35,10 @@ create_table = SQLExecuteQueryOperator(
         Religion VARCHAR(15),
         Email VARCHAR(255),
         ComputerFlag INT,
-        Citizenship VARCHAR(3)
+        Citizenship VARCHAR(3),
+        QueryDatetime DATETIME
     );
+    TRUNCATE TABLE students;
     """,
     dag=dag,
 )
@@ -53,23 +55,45 @@ file_path_religion_transformed = "/usr/local/airflow/dags/data/etl_students_to_m
 
 fact_table_directory = "/usr/local/airflow/dags/data/etl_students_to_mysql/transformed/factstudents.csv"
 
-# extract & transform
-def extract_transform():
+# clean data
+
+def clean_gender():
     df = pd.read_csv(file_path_gender)
     if 'Gender' in df.columns:
         df['Gender'] = df['Gender'].astype(str).str.strip().str.upper()
     df.to_csv(file_path_gender_transformed, index=False)
 
+task_clean_gender = PythonOperator(
+    task_id='clean_gender',
+    python_callable=clean_gender,
+    dag=dag,
+)
+
+def clean_marital():
     df = pd.read_csv(file_path_maritalstatus)
     if 'MaritalStatus' in df.columns:
         df['MaritalStatus'] = df['MaritalStatus'].astype(str).str.strip().str.upper()
     df.to_csv(file_path_maritalstatus_transformed, index=False)
 
+task_clean_marital = PythonOperator(
+    task_id='clean_marital',
+    python_callable=clean_marital,
+    dag=dag,
+)
+
+def clean_religion():
     df = pd.read_csv(file_path_religion)
     if 'Religion' in df.columns:
         df['Religion'] = df['Religion'].astype(str).str.strip().str.upper()
     df.to_csv(file_path_religion_transformed, index=False)
 
+task_clean_religion = PythonOperator(
+    task_id='clean_religion',
+    python_callable=clean_religion,
+    dag=dag,
+)
+
+def clean_person():
     df = pd.read_csv(file_path_person)
     target_columns = ['Gender','MaritalStatus','Religion']
     for col in target_columns:
@@ -78,8 +102,13 @@ def extract_transform():
     df['BirthDate'] = pd.to_datetime(df['BirthDate'], format="%d-%m-%y").dt.strftime("%Y-%m-%d")
     df.to_csv(file_path_person_transformed, index=False)
 
-    # Join all tables
+task_clean_person = PythonOperator(
+    task_id='clean_person',
+    python_callable=clean_person,
+    dag=dag,
+)
 
+def join_tables():
     df_gender = pd.read_csv(file_path_gender_transformed)
     df_maritalstatus = pd.read_csv(file_path_maritalstatus_transformed)
     df_religion = pd.read_csv(file_path_religion_transformed)
@@ -102,7 +131,8 @@ def extract_transform():
             r.Description AS Religion,
             p.Email,
             p.ComputerFlag,
-            p.Citizenship
+            p.Citizenship,
+            NOW() AS QueryDatetime
         FROM df_person p 
         LEFT JOIN df_gender g ON p.Gender = g.Gender
         LEFT JOIN df_maritalstatus m ON p.MaritalStatus = m.MaritalStatus
@@ -112,9 +142,9 @@ def extract_transform():
     df_result = duckdb.sql(query).df()
     df_result.to_csv(fact_table_directory, index=False)
 
-df_task = PythonOperator(
-    task_id='extract_transform',
-    python_callable=extract_transform,
+task_join_tables = PythonOperator(
+    task_id='join_tables',
+    python_callable=join_tables,
     dag=dag,
 )
 
@@ -131,12 +161,12 @@ def load_to_mysql():
     cursor = db_conn.cursor()
     df = pd.read_csv(fact_table_directory)
     insert_query = """
-    INSERT INTO students (BinusianID, Name, OfficialName, Address, CityAddress, PostalCode, Gender, Phone, MaritalStatus, BirthDate, BirthPlace, BirthCountry, Religion, Email, ComputerFlag, Citizenship)
-    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
+    INSERT INTO students (BinusianID, Name, OfficialName, Address, CityAddress, PostalCode, Gender, Phone, MaritalStatus, BirthDate, BirthPlace, BirthCountry, Religion, Email, ComputerFlag, Citizenship, QueryDatetime)
+    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
     """
     for _, row in df.iterrows():
         cursor.execute(insert_query, (
-            row['BinusianID'], row['Name'], row['OfficialName'], row['Address'], row['CityAddress'], row['PostalCode'], row['Gender'], row['Phone'], row['MaritalStatus'], row['BirthDate'], row['BirthPlace'], row['BirthCountry'], row['Religion'], row['Email'], row['ComputerFlag'], row['Citizenship']
+            row['BinusianID'], row['Name'], row['OfficialName'], row['Address'], row['CityAddress'], row['PostalCode'], row['Gender'], row['Phone'], row['MaritalStatus'], row['BirthDate'], row['BirthPlace'], row['BirthCountry'], row['Religion'], row['Email'], row['ComputerFlag'], row['Citizenship'], row['QueryDatetime']
         ))
     db_conn.commit()
     cursor.close()
@@ -148,4 +178,9 @@ load_task = PythonOperator(
     dag=dag,
 )
 
-create_table >> df_task >> load_task
+[
+    task_clean_gender,
+    task_clean_marital,
+    task_clean_religion,
+    task_clean_person
+] >> task_join_tables >> prepare_table >> load_task

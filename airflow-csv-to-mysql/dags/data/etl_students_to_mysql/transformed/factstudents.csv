@@ -1,11 +1,11 @@
-BinusianID,Name,OfficialName,Address,CityAddress,PostalCode,Gender,Phone,MaritalStatus,BirthDate,BirthPlace,BirthCountry,Religion,Email,ComputerFlag,Citizenship
-111111,Rina Wijaya,Rina Wijaya,Jl. Melati No. 45,Bandung,11460,Female,8111111111,Married,2000-03-31,Bandung,IDN,Buddhism,rina.wijaya@mail.ac.id,0,IDN
-222222,Dian Permata,Dian Permata,Jl. Anggrek Raya No. 12,Surabaya,20116,Female,8222222222,Single,2001-10-16,Surabaya,IDN,Catholic,dian.permata@mail.ac.id,0,IDN
-333333,Fajar Nugraha,Fajar Nugraha,Jl. Mawar Indah No. 8,Medan,17610,Male,8333333333,Married,2000-11-26,Medan,IDN,Hinduism,fajar.nugraha@mail.ac.id,0,IDN
-444444,Lina Kusuma,Lina Kusuma,Jl. Kamboja No. 9,Yogyakarta,36632,Female,8444444444,Single,1999-06-21,Yogyakarta,IDN,Islamic,lina.kusuma@mail.ac.id,0,IDN
-555555,Adi Santoso,Adi Santoso,Jl. Kenanga Blok B7,Semarang,11560,Male,8555555555,Married,2000-09-10,Semarang,IDN,Kong Hu Cu,adi.santoso@mail.ac.id,0,IDN
-666666,Sari Dewanti,Sari Dewanti,Jl. Flamboyan No. 23,Makassar,11123,Female,8666666666,Single,2001-02-13,Makassar,IDN,Hinduism,sari.dewanti@mail.ac.id,0,IDN
-777777,Rizki Ananda,Rizki Ananda,Jl. Dahlia No. 56,Palembang,32423,Male,8777777777,Married,2001-01-02,Palembang,IDN,Christianity,rizki.ananda@mail.ac.id,0,IDN
-888888,Yoga Pratama,Yoga Pratama,Jl. Teratai No. 34,Malang,43243,Male,8888888888,Single,2000-06-08,Malang,IDN,Islamic,yoga.pratama@mail.ac.id,0,IDN
-999999,Nia Purnama,Nia Purnama,Jl. Bougenville No. 78,Denpasar,12321,Female,8999999999,Married,1999-08-26,Denpasar,IDN,Islamic,nia.purnama@mail.ac.id,0,IDN
-101010,Sumanto,Sumanto,Jl. Yang Lurus,Pamekasan,13123,Male,8989898989,Married,2002-02-02,Pamekasan,IDN,Islamic,sumanto@mail.ac.id,0,IDN
+BinusianID,Name,OfficialName,Address,CityAddress,PostalCode,Gender,Phone,MaritalStatus,BirthDate,BirthPlace,BirthCountry,Religion,Email,ComputerFlag,Citizenship,QueryDatetime
+111111,Rina Wijaya,Rina Wijaya,Jl. Melati No. 45,Bandung,11460,Female,8111111111,Married,2000-03-31,Bandung,IDN,Buddhism,rina.wijaya@mail.ac.id,0,IDN,2026-07-26 13:59:22.222304+00:00
+222222,Dian Permata,Dian Permata,Jl. Anggrek Raya No. 12,Surabaya,20116,Female,8222222222,Single,2001-10-16,Surabaya,IDN,Catholic,dian.permata@mail.ac.id,0,IDN,2026-07-26 13:59:22.222304+00:00
+333333,Fajar Nugraha,Fajar Nugraha,Jl. Mawar Indah No. 8,Medan,17610,Male,8333333333,Married,2000-11-26,Medan,IDN,Hinduism,fajar.nugraha@mail.ac.id,0,IDN,2026-07-26 13:59:22.222304+00:00
+444444,Lina Kusuma,Lina Kusuma,Jl. Kamboja No. 9,Yogyakarta,36632,Female,8444444444,Single,1999-06-21,Yogyakarta,IDN,Islamic,lina.kusuma@mail.ac.id,0,IDN,2026-07-26 13:59:22.222304+00:00
+555555,Adi Santoso,Adi Santoso,Jl. Kenanga Blok B7,Semarang,11560,Male,8555555555,Married,2000-09-10,Semarang,IDN,Kong Hu Cu,adi.santoso@mail.ac.id,0,IDN,2026-07-26 13:59:22.222304+00:00
+666666,Sari Dewanti,Sari Dewanti,Jl. Flamboyan No. 23,Makassar,11123,Female,8666666666,Single,2001-02-13,Makassar,IDN,Hinduism,sari.dewanti@mail.ac.id,0,IDN,2026-07-26 13:59:22.222304+00:00
+777777,Rizki Ananda,Rizki Ananda,Jl. Dahlia No. 56,Palembang,32423,Male,8777777777,Married,2001-01-02,Palembang,IDN,Christianity,rizki.ananda@mail.ac.id,0,IDN,2026-07-26 13:59:22.222304+00:00
+888888,Yoga Pratama,Yoga Pratama,Jl. Teratai No. 34,Malang,43243,Male,8888888888,Single,2000-06-08,Malang,IDN,Islamic,yoga.pratama@mail.ac.id,0,IDN,2026-07-26 13:59:22.222304+00:00
+999999,Nia Purnama,Nia Purnama,Jl. Bougenville No. 78,Denpasar,12321,Female,8999999999,Married,1999-08-26,Denpasar,IDN,Islamic,nia.purnama@mail.ac.id,0,IDN,2026-07-26 13:59:22.222304+00:00
+101010,Sumanto,Sumanto,Jl. Yang Lurus,Pamekasan,13123,Male,8989898989,Married,2002-02-02,Pamekasan,IDN,Islamic,sumanto@mail.ac.id,0,IDN,2026-07-26 13:59:22.222304+00:00

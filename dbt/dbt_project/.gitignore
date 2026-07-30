@@ -4,3 +4,12 @@ dbt_packages/
 logs/
 .env
 dbt_internal_packages/
+# Virtual Environment
+dbt_venv/
+
+# Environment variables 
+.env
+
+# Python cache
+__pycache__/
+*.pyc

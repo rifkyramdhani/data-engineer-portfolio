@@ -1,0 +1,26 @@
+product_id,product_name,category,price
+P01,Amul Milk 500ml,Dairy,30
+P02,Brown Bread,Bakery,45
+P03,Bananas 6pc,Fruits & Veg,40
+P04,Eggs 6pc,Dairy,48
+P05,Onions 1kg,Fruits & Veg,35
+P06,Tomatoes 1kg,Fruits & Veg,30
+P07,Lays Chips,Snacks,20
+P08,Dairy Milk Chocolate,Snacks,50
+P09,Coca Cola 750ml,Beverages,45
+P10,Vanilla Ice Cream,Dairy,120
+P11,Curd 400g,Dairy,35
+P12,Paneer 200g,Dairy,90
+P13,Aashirvaad Atta 5kg,Staples,280
+P14,Basmati Rice 1kg,Staples,110
+P15,Sunflower Oil 1L,Staples,140
+P16,Maggi Noodles 4pk,Snacks,56
+P17,Marie Biscuits,Snacks,30
+P18,Bru Coffee 100g,Beverages,165
+P19,Tata Tea 250g,Beverages,130
+P20,Sugar 1kg,Staples,50
+P21,Head&Shoulders Shampoo,Personal Care,180
+P22,Dove Soap 3pk,Personal Care,150
+P23,Vim Dishwash 500ml,Household,99
+P24,Surf Excel 1kg,Household,130
+P25,Kurkure,Snacks,20

@@ -13,3 +13,13 @@ airflow.db
 .astro/*.local.yml
 .astro/*.local.yaml
 .astro/
+
+# Virtual Environment
+airflow_env/
+
+# Environment variables 
+.env
+
+# Python cache
+__pycache__/
+*.pyc

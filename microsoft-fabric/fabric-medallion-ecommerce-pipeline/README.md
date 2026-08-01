@@ -14,7 +14,7 @@ The pipeline is built on the **Medallion Architecture** (Bronze, Silver, Gold) t
 
 The data flows from manual CSV uploads all the way to a semantic model connected to Power BI. 
 
-![Project Architecture](screenshots/1.architecture.png)
+![Project Architecture](screenshots/1.architecture.jpg)
 
 ---
 

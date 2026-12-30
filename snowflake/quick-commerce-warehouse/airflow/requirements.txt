@@ -1,0 +1,2 @@
+astronomer-cosmos==1.16.1
+snowflake-connector-python==5.4.0

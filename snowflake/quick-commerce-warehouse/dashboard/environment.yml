@@ -1,0 +1,7 @@
+name: quick_commerce_dashboard
+channels:
+  - snowflake
+dependencies:
+  - streamlit
+  - pandas
+  - altair

@@ -1,0 +1,36 @@
+name: Quick-commerce warehouse (Snowflake)
+
+on:
+  pull_request:
+    paths: &paths
+      - "data-generator/**"
+      - "snowflake/quick-commerce-warehouse/**"
+      - ".github/workflows/snowflake-quick-commerce.yml"
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: snowflake/quick-commerce-warehouse/requirements.txt
+      - run: pip install -r snowflake/quick-commerce-warehouse/requirements.txt
+      - name: Test the data generator
+        run: python -m unittest discover -s data-generator/tests
+      - name: Generate a small dataset
+        run: >
+          python data-generator/generate.py --start 2025-12-05 --days 14
+          --orders-per-day 200 --customers 500
+      - name: Build, load more days, rebuild and reconcile
+        run: bash snowflake/quick-commerce-warehouse/scripts/test_local.sh 2025-12-12

@@ -1,0 +1,13 @@
+# Share the warehouse project, the generated data and the Snowflake key with Airflow, read-only.
+x-mounts: &mounts
+  volumes:
+    - ../dbt:/usr/local/airflow/warehouse/dbt:ro
+    - ../scripts:/usr/local/airflow/warehouse/scripts:ro
+    - ../../../data-generator/output:/usr/local/airflow/data:ro
+    - ${HOME}/.ssh/snowflake_key.p8:/usr/local/airflow/keys/snowflake_key.p8:ro
+
+services:
+  scheduler:
+    <<: *mounts
+  dag-processor:
+    <<: *mounts

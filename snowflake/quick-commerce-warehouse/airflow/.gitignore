@@ -1,0 +1,6 @@
+.env
+.astro/*
+!.astro/config.yaml
+__pycache__/
+airflow_settings.yaml
+logs/

@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: stores
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: delivery_events
+      - name: expected_revenue_by_store
+      - name: expected_delivery_performance
+      - name: expected_peak_hour_products
+      - name: expected_product_price_history

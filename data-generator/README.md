@@ -2,7 +2,7 @@
 
 Generates synthetic data for an Indonesian quick-commerce company: 12 dark stores in 7 cities, 40 products, and deliveries promised within 10 to 20 minutes. All names and figures are made up.
 
-It is the shared source for the Snowflake, Databricks and AWS projects in this repository. The Microsoft Fabric project uses its own, earlier dataset.
+It is the shared source for the Snowflake, Databricks and AWS projects in this repository.
 
 ## Run
 

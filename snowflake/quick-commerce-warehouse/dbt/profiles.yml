@@ -1,0 +1,20 @@
+quick_commerce:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('LOCAL_DUCKDB', '../local.duckdb') }}"
+      schema: analytics
+      threads: 4
+      settings:
+        TimeZone: Asia/Jakarta
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', '') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', '') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', '') }}"
+      role: QC_TRANSFORMER
+      warehouse: QC_TRANSFORM_WH
+      database: QUICK_COMMERCE
+      schema: analytics
+      threads: 4

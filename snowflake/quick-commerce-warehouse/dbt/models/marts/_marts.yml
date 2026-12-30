@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: dim_store
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: dim_product_history
+    description: One row per product version. valid_to is exclusive and null for the current version.
+    columns:
+      - name: product_id
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]
+  - name: fct_orders
+    description: One row per order with its payment and delivery outcome.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_customer'), field: customer_id}
+      - name: store_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_store'), field: store_id}
+      - name: payment_method
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [QRIS, GOPAY, OVO, SHOPEEPAY, VIRTUAL_ACCOUNT, COD]
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [DELIVERED, CANCELLED, IN_PROGRESS]
+  - name: fct_order_items
+    description: One row per product in an order.
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('fct_orders'), field: order_id}
